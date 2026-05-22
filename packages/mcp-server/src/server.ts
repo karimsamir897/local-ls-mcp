@@ -7,8 +7,8 @@ import {
   ListToolsRequestSchema,
   SetLevelRequestSchema,
 } from '@modelcontextprotocol/sdk/types.js';
-import { ClientOptions } from 'thrive-mcp';
-import ThriveMcp from 'thrive-mcp';
+import { ClientOptions } from 'leadsnap-mcp';
+import ThriveMcp from 'leadsnap-mcp';
 import { codeTool } from './code-tool';
 import docsSearchTool from './docs-search-tool';
 import { setLocalSearch } from './docs-search-tool';
@@ -28,7 +28,7 @@ export const newMcpServer = async ({
 }) =>
   new McpServer(
     {
-      name: 'thrive_mcp_api',
+      name: 'leadsnap_mcp_api',
       version: '0.5.0',
     },
     {

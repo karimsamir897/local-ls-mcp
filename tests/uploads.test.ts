@@ -1,6 +1,6 @@
 import fs from 'fs';
-import type { ResponseLike } from 'thrive-mcp/internal/to-file';
-import { toFile } from 'thrive-mcp/core/uploads';
+import type { ResponseLike } from 'leadsnap-mcp/internal/to-file';
+import { toFile } from 'leadsnap-mcp/core/uploads';
 
 class MyClass {
   name: string = 'foo';
@@ -96,7 +96,7 @@ describe('missing File error message', () => {
   });
 
   test('is thrown', async () => {
-    const uploads = await import('thrive-mcp/core/uploads');
+    const uploads = await import('leadsnap-mcp/core/uploads');
     await expect(
       uploads.toFile(mockResponse({ url: 'https://example.com/my/audio.mp3' })),
     ).rejects.toMatchInlineSnapshot(

@@ -24,7 +24,7 @@ For clients with a configuration JSON, it might look something like this:
 ```json
 {
   "mcpServers": {
-    "thrive_mcp_api": {
+    "leadsnap_mcp_api": {
       "command": "npx",
       "args": ["-y", "thrive-mcp-mcp"],
       "env": {
@@ -92,7 +92,7 @@ A configuration JSON for this server might look like this, assuming the server i
 ```json
 {
   "mcpServers": {
-    "thrive_mcp_api": {
+    "leadsnap_mcp_api": {
       "url": "http://localhost:3000",
       "headers": {
         "Authorization": "Bearer <auth value>"

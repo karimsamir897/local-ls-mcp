@@ -5,8 +5,8 @@
   "compilerOptions": {
     "rootDir": "./dist/src",
     "paths": {
-      "thrive-mcp/*": ["./dist/src/*"],
-      "thrive-mcp": ["./dist/src/index.ts"]
+      "leadsnap-mcp/*": ["./dist/src/*"],
+      "leadsnap-mcp": ["./dist/src/index.ts"]
     },
     "noEmit": false,
     "declaration": true,

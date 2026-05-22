@@ -1,5 +1,5 @@
-import { multipartFormRequestOptions, createForm } from 'thrive-mcp/internal/uploads';
-import { toFile } from 'thrive-mcp/core/uploads';
+import { multipartFormRequestOptions, createForm } from 'leadsnap-mcp/internal/uploads';
+import { toFile } from 'leadsnap-mcp/core/uploads';
 
 describe('form data validation', () => {
   test('valid values do not error', async () => {
