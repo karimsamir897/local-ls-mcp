@@ -17,7 +17,6 @@ import { getInstructions } from './instructions';
 import { McpOptions } from './options';
 import { blockedMethodsForCodeTool } from './methods';
 import { HandlerFunction, McpRequestContext, ToolCallResult, McpTool } from './types';
-import { readEnv } from './util';
 
 export const newMcpServer = async ({
   stainlessApiKey,
@@ -29,7 +28,7 @@ export const newMcpServer = async ({
   new McpServer(
     {
       name: 'leadsnap_mcp_api',
-      version: '0.6.0',
+      version: '0.7.0',
     },
     {
       instructions: await getInstructions({ stainlessApiKey, customInstructionsPath }),
@@ -82,7 +81,6 @@ export async function initMcpServer(params: {
     if (!_client) {
       try {
         _client = new ThriveMcp({
-          ...{ environment: (readEnv('THRIVE_MCP_ENVIRONMENT') || undefined) as any },
           logger,
           ...params.clientOptions,
           defaultHeaders: {

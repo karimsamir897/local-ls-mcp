@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 (2026-05-22)
+
+Full Changelog: [v0.6.0...v0.7.0](https://github.com/LeadSnap/leadsnap-sdk-ts/compare/v0.6.0...v0.7.0)
+
+### Features
+
+* **api:** manual updates ([5c76b99](https://github.com/LeadSnap/leadsnap-sdk-ts/commit/5c76b9986785f125e79d86e6cb3c327dc9d8eba4))
+
 ## 0.6.0 (2026-05-22)
 
 Full Changelog: [v0.5.0...v0.6.0](https://github.com/LeadSnap/leadsnap-sdk-ts/compare/v0.5.0...v0.6.0)
