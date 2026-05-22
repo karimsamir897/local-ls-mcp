@@ -8,7 +8,7 @@ import { makeOAuthConsent } from './app';
 import { McpAgent } from 'agents/mcp';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import OAuthProvider from '@cloudflare/workers-oauth-provider';
-import { ClientOptions } from 'thrive-mcp';
+import { ClientOptions } from 'leadsnap-mcp';
 import { McpOptions } from 'thrive-mcp-mcp/options';
 import { initMcpServer, newMcpServer } from 'thrive-mcp-mcp/server';
 import { configureLogger } from 'thrive-mcp-mcp/logger';
@@ -64,7 +64,7 @@ const INSTRUCTIONS_FETCH_TIMEOUT_MS = 5000;
 
 function fallbackMcpServer(): McpServer {
   return new McpServer(
-    { name: 'thrive_mcp_api', version: '0.0.1' },
+    { name: 'leadsnap_mcp_api', version: '0.0.1' },
     { capabilities: { tools: {}, logging: {} } },
   );
 }

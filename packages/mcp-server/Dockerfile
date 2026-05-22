@@ -59,8 +59,8 @@ WORKDIR /app
 # Copy the build results, preserving directory structure
 COPY --from=builder /build .
 
-# Copy the built thrive-mcp into node_modules
-COPY --from=builder /build/dist ./node_modules/thrive-mcp
+# Copy the built leadsnap-mcp into node_modules
+COPY --from=builder /build/dist ./node_modules/leadsnap-mcp
 
 # Change ownership to nodejs user
 RUN chown -R nodejs:nodejs /app

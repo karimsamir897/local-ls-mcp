@@ -15,7 +15,7 @@ import { WorkerInput, WorkerOutput } from './code-tool-types';
 import { getLogger } from './logger';
 import { SdkMethod } from './methods';
 import { McpCodeExecutionMode } from './options';
-import { ClientOptions } from 'thrive-mcp';
+import { ClientOptions } from 'leadsnap-mcp';
 
 const prompt = `Runs JavaScript code to interact with the Thrive Mcp API.
 
@@ -254,7 +254,7 @@ const localDenoHandler = async ({
 
   // Follow symlinks in node_modules to allow read access to workspace-linked packages
   try {
-    const sdkPkgName = 'thrive-mcp';
+    const sdkPkgName = 'leadsnap-mcp';
     const sdkDir = path.resolve(packageNodeModulesPath, sdkPkgName);
     const realSdkDir = fs.realpathSync(sdkDir);
     if (realSdkDir !== sdkDir) {

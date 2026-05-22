@@ -1,6 +1,6 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-import ThriveMcp from 'thrive-mcp';
+import ThriveMcp from 'leadsnap-mcp';
 
 const client = new ThriveMcp({
   bearerToken: 'My Bearer Token',

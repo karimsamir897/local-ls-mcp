@@ -106,6 +106,9 @@ importers:
       jq-web:
         specifier: https://github.com/stainless-api/jq-web/releases/download/v0.8.8/jq-web.tar.gz
         version: https://github.com/stainless-api/jq-web/releases/download/v0.8.8/jq-web.tar.gz
+      leadsnap-mcp:
+        specifier: workspace:*
+        version: link:../..
       minisearch:
         specifier: ^7.2.0
         version: 7.2.0
@@ -121,9 +124,6 @@ importers:
       qs:
         specifier: ^6.14.1
         version: 6.14.1
-      thrive-mcp:
-        specifier: workspace:*
-        version: link:../..
       typescript:
         specifier: 5.8.3
         version: 5.8.3

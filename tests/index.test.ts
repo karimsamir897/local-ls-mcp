@@ -1,10 +1,10 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-import { APIPromise } from 'thrive-mcp/core/api-promise';
+import { APIPromise } from 'leadsnap-mcp/core/api-promise';
 
 import util from 'node:util';
-import ThriveMcp from 'thrive-mcp';
-import { APIUserAbortError } from 'thrive-mcp';
+import ThriveMcp from 'leadsnap-mcp';
+import { APIUserAbortError } from 'leadsnap-mcp';
 const defaultFetch = fetch;
 
 describe('instantiate client', () => {

@@ -55,12 +55,12 @@ $ cd thrive-mcp
 # With yarn
 $ yarn link
 $ cd ../my-package
-$ yarn link thrive-mcp
+$ yarn link leadsnap-mcp
 
 # With pnpm
 $ pnpm link --global
 $ cd ../my-package
-$ pnpm link --global thrive-mcp
+$ pnpm link --global leadsnap-mcp
 ```
 
 ## Running tests

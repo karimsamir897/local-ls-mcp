@@ -8,8 +8,8 @@
     "moduleResolution": "node",
     "esModuleInterop": true,
     "paths": {
-      "thrive-mcp/*": ["./src/*"],
-      "thrive-mcp": ["./src/index.ts"]
+      "leadsnap-mcp/*": ["./src/*"],
+      "leadsnap-mcp": ["./src/index.ts"]
     },
     "noEmit": true,
 

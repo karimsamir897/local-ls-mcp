@@ -5,7 +5,7 @@ import util from 'node:util';
 import Fuse from 'fuse.js';
 import ts from 'typescript';
 import { WorkerOutput } from './code-tool-types';
-import { ThriveMcp, ClientOptions } from 'thrive-mcp';
+import { ThriveMcp, ClientOptions } from 'leadsnap-mcp';
 
 async function tseval(code: string) {
   return import('data:application/typescript;charset=utf-8;base64,' + Buffer.from(code).toString('base64'));
@@ -57,7 +57,7 @@ function getRunFunctionSource(code: string): {
 function getTSDiagnostics(code: string): string[] {
   const functionSource = getRunFunctionSource(code)!;
   const codeWithImport = [
-    'import { ThriveMcp } from "thrive-mcp";',
+    'import { ThriveMcp } from "leadsnap-mcp";',
     functionSource.type === 'declaration' ?
       `async function run(${functionSource.client}: ThriveMcp)`
     : `const run: (${functionSource.client}: ThriveMcp) => Promise<unknown> =`,

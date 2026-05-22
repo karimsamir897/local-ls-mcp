@@ -22,7 +22,7 @@ export default tseslint.config(
         {
           patterns: [
             {
-              regex: '^thrive-mcp(/.*)?',
+              regex: '^leadsnap-mcp(/.*)?',
               message: 'Use a relative import, not a package import.',
             },
           ],

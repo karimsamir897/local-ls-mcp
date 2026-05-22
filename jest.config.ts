@@ -7,8 +7,8 @@ const config: JestConfigWithTsJest = {
     '^.+\\.(t|j)sx?$': ['@swc/jest', { sourceMaps: 'inline' }],
   },
   moduleNameMapper: {
-    '^thrive-mcp$': '<rootDir>/src/index.ts',
-    '^thrive-mcp/(.*)$': '<rootDir>/src/$1',
+    '^leadsnap-mcp$': '<rootDir>/src/index.ts',
+    '^leadsnap-mcp/(.*)$': '<rootDir>/src/$1',
   },
   modulePathIgnorePatterns: [
     '<rootDir>/ecosystem-tests/',
