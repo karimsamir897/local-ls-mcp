@@ -18,13 +18,13 @@ Types:
 
 Methods:
 
-- <code title="post /public/api/v1/heatmaps">client.public.api.v1.heatmap.<a href="./src/resources/public/api/v1/heatmap/heatmap.ts">createHeatmap</a>({ ...params }) -> HeatmapCreateHeatmapResponse</code>
 - <code title="post /public/api/v1/heatmap/grid-points">client.public.api.v1.heatmap.<a href="./src/resources/public/api/v1/heatmap/heatmap.ts">generateGridPoints</a>({ ...params }) -> HeatmapGenerateGridPointsResponse</code>
+- <code title="get /public/api/v1/heatmaps/{heatmap_id}/points/{point_id}">client.public.api.v1.heatmap.<a href="./src/resources/public/api/v1/heatmap/heatmap.ts">retrieveHeatmapPoint</a>(pointID, { ...params }) -> HeatmapRetrieveHeatmapPointResponse</code>
 - <code title="get /public/api/v1/heatmaps">client.public.api.v1.heatmap.<a href="./src/resources/public/api/v1/heatmap/heatmap.ts">listHeatmaps</a>({ ...params }) -> HeatmapListHeatmapsResponse</code>
+- <code title="post /public/api/v1/heatmaps">client.public.api.v1.heatmap.<a href="./src/resources/public/api/v1/heatmap/heatmap.ts">createHeatmap</a>({ ...params }) -> HeatmapCreateHeatmapResponse</code>
 - <code title="get /public/api/v1/heatmaps/locations">client.public.api.v1.heatmap.<a href="./src/resources/public/api/v1/heatmap/heatmap.ts">listLocations</a>({ ...params }) -> HeatmapListLocationsResponse</code>
 - <code title="get /public/api/v1/heatmaps/{heatmap}">client.public.api.v1.heatmap.<a href="./src/resources/public/api/v1/heatmap/heatmap.ts">retrieveHeatmap</a>(heatmap) -> HeatmapRetrieveHeatmapResponse</code>
 - <code title="get /public/api/v1/heatmaps/{heatmap}/competitors">client.public.api.v1.heatmap.<a href="./src/resources/public/api/v1/heatmap/heatmap.ts">retrieveHeatmapCompetitors</a>(heatmap) -> HeatmapRetrieveHeatmapCompetitorsResponse</code>
-- <code title="get /public/api/v1/heatmaps/{heatmap_id}/points/{point_id}">client.public.api.v1.heatmap.<a href="./src/resources/public/api/v1/heatmap/heatmap.ts">retrieveHeatmapPoint</a>(pointID, { ...params }) -> HeatmapRetrieveHeatmapPointResponse</code>
 
 ##### Schedules
 
@@ -39,9 +39,9 @@ Types:
 
 Methods:
 
-- <code title="post /public/api/v1/heatmap/schedules">client.public.api.v1.heatmap.schedules.<a href="./src/resources/public/api/v1/heatmap/schedules.ts">createSchedule</a>({ ...params }) -> ScheduleCreateScheduleResponse</code>
 - <code title="get /public/api/v1/heatmap/schedules">client.public.api.v1.heatmap.schedules.<a href="./src/resources/public/api/v1/heatmap/schedules.ts">listSchedules</a>({ ...params }) -> ScheduleListSchedulesResponse</code>
-- <code title="post /public/api/v1/heatmap/schedules/{schedule_id}/pause">client.public.api.v1.heatmap.schedules.<a href="./src/resources/public/api/v1/heatmap/schedules.ts">pauseSchedule</a>(scheduleID) -> SchedulePauseScheduleResponse</code>
-- <code title="post /public/api/v1/heatmap/schedules/{schedule_id}/resume">client.public.api.v1.heatmap.schedules.<a href="./src/resources/public/api/v1/heatmap/schedules.ts">resumeSchedule</a>(scheduleID) -> ScheduleResumeScheduleResponse</code>
+- <code title="post /public/api/v1/heatmap/schedules">client.public.api.v1.heatmap.schedules.<a href="./src/resources/public/api/v1/heatmap/schedules.ts">createSchedule</a>({ ...params }) -> ScheduleCreateScheduleResponse</code>
 - <code title="get /public/api/v1/heatmap/schedules/{schedule}">client.public.api.v1.heatmap.schedules.<a href="./src/resources/public/api/v1/heatmap/schedules.ts">retrieveSchedule</a>(schedule) -> ScheduleRetrieveScheduleResponse</code>
 - <code title="patch /public/api/v1/heatmap/schedules/{schedule_id}">client.public.api.v1.heatmap.schedules.<a href="./src/resources/public/api/v1/heatmap/schedules.ts">updateSchedule</a>(scheduleID, { ...params }) -> ScheduleUpdateScheduleResponse</code>
+- <code title="post /public/api/v1/heatmap/schedules/{schedule_id}/pause">client.public.api.v1.heatmap.schedules.<a href="./src/resources/public/api/v1/heatmap/schedules.ts">pauseSchedule</a>(scheduleID) -> SchedulePauseScheduleResponse</code>
+- <code title="post /public/api/v1/heatmap/schedules/{schedule_id}/resume">client.public.api.v1.heatmap.schedules.<a href="./src/resources/public/api/v1/heatmap/schedules.ts">resumeSchedule</a>(scheduleID) -> ScheduleResumeScheduleResponse</code>

@@ -11,21 +11,27 @@ export type SdkMethod = {
 
 export const sdkMethods: SdkMethod[] = [
   {
-    clientCallName: 'client.public.api.v1.heatmap.createHeatmap',
-    fullyQualifiedName: 'public.api.v1.heatmap.createHeatmap',
-    httpMethod: 'post',
-    httpPath: '/public/api/v1/heatmaps',
-  },
-  {
     clientCallName: 'client.public.api.v1.heatmap.generateGridPoints',
     fullyQualifiedName: 'public.api.v1.heatmap.generateGridPoints',
     httpMethod: 'post',
     httpPath: '/public/api/v1/heatmap/grid-points',
   },
   {
+    clientCallName: 'client.public.api.v1.heatmap.retrieveHeatmapPoint',
+    fullyQualifiedName: 'public.api.v1.heatmap.retrieveHeatmapPoint',
+    httpMethod: 'get',
+    httpPath: '/public/api/v1/heatmaps/{heatmap_id}/points/{point_id}',
+  },
+  {
     clientCallName: 'client.public.api.v1.heatmap.listHeatmaps',
     fullyQualifiedName: 'public.api.v1.heatmap.listHeatmaps',
     httpMethod: 'get',
+    httpPath: '/public/api/v1/heatmaps',
+  },
+  {
+    clientCallName: 'client.public.api.v1.heatmap.createHeatmap',
+    fullyQualifiedName: 'public.api.v1.heatmap.createHeatmap',
+    httpMethod: 'post',
     httpPath: '/public/api/v1/heatmaps',
   },
   {
@@ -47,34 +53,16 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/public/api/v1/heatmaps/{heatmap}/competitors',
   },
   {
-    clientCallName: 'client.public.api.v1.heatmap.retrieveHeatmapPoint',
-    fullyQualifiedName: 'public.api.v1.heatmap.retrieveHeatmapPoint',
-    httpMethod: 'get',
-    httpPath: '/public/api/v1/heatmaps/{heatmap_id}/points/{point_id}',
-  },
-  {
-    clientCallName: 'client.public.api.v1.heatmap.schedules.createSchedule',
-    fullyQualifiedName: 'public.api.v1.heatmap.schedules.createSchedule',
-    httpMethod: 'post',
-    httpPath: '/public/api/v1/heatmap/schedules',
-  },
-  {
     clientCallName: 'client.public.api.v1.heatmap.schedules.listSchedules',
     fullyQualifiedName: 'public.api.v1.heatmap.schedules.listSchedules',
     httpMethod: 'get',
     httpPath: '/public/api/v1/heatmap/schedules',
   },
   {
-    clientCallName: 'client.public.api.v1.heatmap.schedules.pauseSchedule',
-    fullyQualifiedName: 'public.api.v1.heatmap.schedules.pauseSchedule',
+    clientCallName: 'client.public.api.v1.heatmap.schedules.createSchedule',
+    fullyQualifiedName: 'public.api.v1.heatmap.schedules.createSchedule',
     httpMethod: 'post',
-    httpPath: '/public/api/v1/heatmap/schedules/{schedule_id}/pause',
-  },
-  {
-    clientCallName: 'client.public.api.v1.heatmap.schedules.resumeSchedule',
-    fullyQualifiedName: 'public.api.v1.heatmap.schedules.resumeSchedule',
-    httpMethod: 'post',
-    httpPath: '/public/api/v1/heatmap/schedules/{schedule_id}/resume',
+    httpPath: '/public/api/v1/heatmap/schedules',
   },
   {
     clientCallName: 'client.public.api.v1.heatmap.schedules.retrieveSchedule',
@@ -87,6 +75,18 @@ export const sdkMethods: SdkMethod[] = [
     fullyQualifiedName: 'public.api.v1.heatmap.schedules.updateSchedule',
     httpMethod: 'patch',
     httpPath: '/public/api/v1/heatmap/schedules/{schedule_id}',
+  },
+  {
+    clientCallName: 'client.public.api.v1.heatmap.schedules.pauseSchedule',
+    fullyQualifiedName: 'public.api.v1.heatmap.schedules.pauseSchedule',
+    httpMethod: 'post',
+    httpPath: '/public/api/v1/heatmap/schedules/{schedule_id}/pause',
+  },
+  {
+    clientCallName: 'client.public.api.v1.heatmap.schedules.resumeSchedule',
+    fullyQualifiedName: 'public.api.v1.heatmap.schedules.resumeSchedule',
+    httpMethod: 'post',
+    httpPath: '/public/api/v1/heatmap/schedules/{schedule_id}/resume',
   },
 ];
 

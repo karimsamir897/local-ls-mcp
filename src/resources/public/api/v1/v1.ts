@@ -34,10 +34,10 @@ export declare namespace V1 {
     type HeatmapRetrieveHeatmapResponse as HeatmapRetrieveHeatmapResponse,
     type HeatmapRetrieveHeatmapCompetitorsResponse as HeatmapRetrieveHeatmapCompetitorsResponse,
     type HeatmapRetrieveHeatmapPointResponse as HeatmapRetrieveHeatmapPointResponse,
-    type HeatmapCreateHeatmapParams as HeatmapCreateHeatmapParams,
     type HeatmapGenerateGridPointsParams as HeatmapGenerateGridPointsParams,
-    type HeatmapListHeatmapsParams as HeatmapListHeatmapsParams,
-    type HeatmapListLocationsParams as HeatmapListLocationsParams,
     type HeatmapRetrieveHeatmapPointParams as HeatmapRetrieveHeatmapPointParams,
+    type HeatmapListHeatmapsParams as HeatmapListHeatmapsParams,
+    type HeatmapCreateHeatmapParams as HeatmapCreateHeatmapParams,
+    type HeatmapListLocationsParams as HeatmapListLocationsParams,
   };
 }

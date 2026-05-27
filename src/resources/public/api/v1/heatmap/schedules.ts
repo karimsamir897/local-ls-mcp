@@ -11,44 +11,6 @@ import { path } from '../../../../../internal/utils/path';
  */
 export class Schedules extends APIResource {
   /**
-   * Creates a new automated heatmap schedule. The schedule will run heatmaps on the
-   * specified recurrence.
-   *
-   * @example
-   * ```ts
-   * const response =
-   *   await client.public.api.v1.heatmap.schedules.createSchedule(
-   *     {
-   *       heatmap_config: {
-   *         grid_points: [
-   *           { lat: 28.174798245111, lng: -81.429216072674 },
-   *           { lat: 28.174798245111, lng: -81.457292244549 },
-   *           { lat: 28.198987716187, lng: -81.401139900799 },
-   *           { lat: 28.198987716187, lng: -81.429216072674 },
-   *           { lat: 28.198987716187, lng: -81.457292244549 },
-   *         ],
-   *         keywords: [
-   *           'Plumbing',
-   *           'general contractor',
-   *           'electrician',
-   *           'hvac',
-   *         ],
-   *         name: 'Weekly Roofing Check',
-   *         place_id: 2795512,
-   *       },
-   *       schedule_config: { repeat_type: 'custom-month' },
-   *     },
-   *   );
-   * ```
-   */
-  createSchedule(
-    body: ScheduleCreateScheduleParams,
-    options?: RequestOptions,
-  ): APIPromise<ScheduleCreateScheduleResponse> {
-    return this._client.post('/public/api/v1/heatmap/schedules', { body, ...options });
-  }
-
-  /**
    * Returns a paginated list of heatmap schedules for the account. Supports
    * filtering, sorting, searching, and pagination.
    *
@@ -86,33 +48,41 @@ export class Schedules extends APIResource {
   }
 
   /**
-   * Pauses an active schedule so it stops running until resumed.
+   * Creates a new automated heatmap schedule. The schedule will run heatmaps on the
+   * specified recurrence.
    *
    * @example
    * ```ts
    * const response =
-   *   await client.public.api.v1.heatmap.schedules.pauseSchedule(
-   *     10,
+   *   await client.public.api.v1.heatmap.schedules.createSchedule(
+   *     {
+   *       heatmap_config: {
+   *         grid_points: [
+   *           { lat: 28.174798245111, lng: -81.429216072674 },
+   *           { lat: 28.174798245111, lng: -81.457292244549 },
+   *           { lat: 28.198987716187, lng: -81.401139900799 },
+   *           { lat: 28.198987716187, lng: -81.429216072674 },
+   *           { lat: 28.198987716187, lng: -81.457292244549 },
+   *         ],
+   *         keywords: [
+   *           'Plumbing',
+   *           'general contractor',
+   *           'electrician',
+   *           'hvac',
+   *         ],
+   *         name: 'Weekly Roofing Check',
+   *         place_id: 2795512,
+   *       },
+   *       schedule_config: { repeat_type: 'custom-month' },
+   *     },
    *   );
    * ```
    */
-  pauseSchedule(scheduleID: number, options?: RequestOptions): APIPromise<SchedulePauseScheduleResponse> {
-    return this._client.post(path`/public/api/v1/heatmap/schedules/${scheduleID}/pause`, options);
-  }
-
-  /**
-   * Resumes a paused schedule so it runs again on its next scheduled date.
-   *
-   * @example
-   * ```ts
-   * const response =
-   *   await client.public.api.v1.heatmap.schedules.resumeSchedule(
-   *     10,
-   *   );
-   * ```
-   */
-  resumeSchedule(scheduleID: number, options?: RequestOptions): APIPromise<ScheduleResumeScheduleResponse> {
-    return this._client.post(path`/public/api/v1/heatmap/schedules/${scheduleID}/resume`, options);
+  createSchedule(
+    body: ScheduleCreateScheduleParams,
+    options?: RequestOptions,
+  ): APIPromise<ScheduleCreateScheduleResponse> {
+    return this._client.post('/public/api/v1/heatmap/schedules', { body, ...options });
   }
 
   /**
@@ -156,6 +126,36 @@ export class Schedules extends APIResource {
     options?: RequestOptions,
   ): APIPromise<ScheduleUpdateScheduleResponse> {
     return this._client.patch(path`/public/api/v1/heatmap/schedules/${scheduleID}`, { body, ...options });
+  }
+
+  /**
+   * Pauses an active schedule so it stops running until resumed.
+   *
+   * @example
+   * ```ts
+   * const response =
+   *   await client.public.api.v1.heatmap.schedules.pauseSchedule(
+   *     10,
+   *   );
+   * ```
+   */
+  pauseSchedule(scheduleID: number, options?: RequestOptions): APIPromise<SchedulePauseScheduleResponse> {
+    return this._client.post(path`/public/api/v1/heatmap/schedules/${scheduleID}/pause`, options);
+  }
+
+  /**
+   * Resumes a paused schedule so it runs again on its next scheduled date.
+   *
+   * @example
+   * ```ts
+   * const response =
+   *   await client.public.api.v1.heatmap.schedules.resumeSchedule(
+   *     10,
+   *   );
+   * ```
+   */
+  resumeSchedule(scheduleID: number, options?: RequestOptions): APIPromise<ScheduleResumeScheduleResponse> {
+    return this._client.post(path`/public/api/v1/heatmap/schedules/${scheduleID}/resume`, options);
   }
 }
 
@@ -893,6 +893,91 @@ export namespace ScheduleUpdateScheduleResponse {
   }
 }
 
+export interface ScheduleListSchedulesParams {
+  /**
+   * Filter by lead source / company ID.
+   */
+  'filter[company_id]'?: number;
+
+  /**
+   * Filter by creation date — range end (YYYY-MM-DD).
+   */
+  'filter[created_at][end_date]'?: string;
+
+  /**
+   * Filter by creation date — range start (YYYY-MM-DD).
+   */
+  'filter[created_at][start_date]'?: string;
+
+  /**
+   * Filter by Google Place ID (exact).
+   */
+  'filter[google_place_id]'?: string;
+
+  /**
+   * Filter by keyword in the schedule (exact match).
+   */
+  'filter[keyword]'?: string;
+
+  /**
+   * Filter by location ID.
+   */
+  'filter[location_id]'?: number;
+
+  /**
+   * Filter by schedule name (partial match).
+   */
+  'filter[name]'?: string;
+
+  /**
+   * Filter by place ID.
+   */
+  'filter[place_id]'?: number;
+
+  /**
+   * Filter by repeat interval.
+   */
+  'filter[repeat_every]'?: number;
+
+  /**
+   * Filter by day of week (1–7) or day of month (1–31) depending on repeat_type.
+   */
+  'filter[repeat_on]'?: number;
+
+  /**
+   * Filter by repeat type. Accepted: `week`, `month`, `custom-day`, `custom-week`,
+   * `custom-month`.
+   */
+  'filter[repeat_type]'?: string;
+
+  /**
+   * Filter by schedule status. Accepted: `active`, `paused`.
+   */
+  'filter[status]'?: string;
+
+  /**
+   * Page number.
+   */
+  page?: number;
+
+  /**
+   * Number of results per page (default 25).
+   */
+  per_page?: number;
+
+  /**
+   * Full-text search across schedule name and place name.
+   */
+  search?: string;
+
+  /**
+   * Sort field. Prefix with `-` for descending. Accepted: `created_at`, `name`,
+   * `status`, `scheduled_at`, `last_schedule_ran_at`, `repeat_type`, `repeat_every`,
+   * `place_id`, `place.name`, `location_id`.
+   */
+  sort?: string;
+}
+
 export interface ScheduleCreateScheduleParams {
   /**
    * Grid and place configuration for the heatmap.
@@ -1031,91 +1116,6 @@ export namespace ScheduleCreateScheduleParams {
   }
 }
 
-export interface ScheduleListSchedulesParams {
-  /**
-   * Filter by lead source / company ID.
-   */
-  'filter[company_id]'?: number;
-
-  /**
-   * Filter by creation date — range end (YYYY-MM-DD).
-   */
-  'filter[created_at][end_date]'?: string;
-
-  /**
-   * Filter by creation date — range start (YYYY-MM-DD).
-   */
-  'filter[created_at][start_date]'?: string;
-
-  /**
-   * Filter by Google Place ID (exact).
-   */
-  'filter[google_place_id]'?: string;
-
-  /**
-   * Filter by keyword in the schedule (exact match).
-   */
-  'filter[keyword]'?: string;
-
-  /**
-   * Filter by location ID.
-   */
-  'filter[location_id]'?: number;
-
-  /**
-   * Filter by schedule name (partial match).
-   */
-  'filter[name]'?: string;
-
-  /**
-   * Filter by place ID.
-   */
-  'filter[place_id]'?: number;
-
-  /**
-   * Filter by repeat interval.
-   */
-  'filter[repeat_every]'?: number;
-
-  /**
-   * Filter by day of week (1–7) or day of month (1–31) depending on repeat_type.
-   */
-  'filter[repeat_on]'?: number;
-
-  /**
-   * Filter by repeat type. Accepted: `week`, `month`, `custom-day`, `custom-week`,
-   * `custom-month`.
-   */
-  'filter[repeat_type]'?: string;
-
-  /**
-   * Filter by schedule status. Accepted: `active`, `paused`.
-   */
-  'filter[status]'?: string;
-
-  /**
-   * Page number.
-   */
-  page?: number;
-
-  /**
-   * Number of results per page (default 25).
-   */
-  per_page?: number;
-
-  /**
-   * Full-text search across schedule name and place name.
-   */
-  search?: string;
-
-  /**
-   * Sort field. Prefix with `-` for descending. Accepted: `created_at`, `name`,
-   * `status`, `scheduled_at`, `last_schedule_ran_at`, `repeat_type`, `repeat_every`,
-   * `place_id`, `place.name`, `location_id`.
-   */
-  sort?: string;
-}
-
 export interface ScheduleUpdateScheduleParams {
   /**
    * Updated grid and place configuration.
@@ -1182,8 +1182,8 @@ export declare namespace Schedules {
     type ScheduleResumeScheduleResponse as ScheduleResumeScheduleResponse,
     type ScheduleRetrieveScheduleResponse as ScheduleRetrieveScheduleResponse,
     type ScheduleUpdateScheduleResponse as ScheduleUpdateScheduleResponse,
-    type ScheduleCreateScheduleParams as ScheduleCreateScheduleParams,
     type ScheduleListSchedulesParams as ScheduleListSchedulesParams,
+    type ScheduleCreateScheduleParams as ScheduleCreateScheduleParams,
     type ScheduleUpdateScheduleParams as ScheduleUpdateScheduleParams,
   };
 }

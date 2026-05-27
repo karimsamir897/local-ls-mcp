@@ -9,6 +9,46 @@ const client = new ThriveMcp({
 
 describe('resource schedules', () => {
   // Mock server tests are disabled
+  test.skip('listSchedules', async () => {
+    const responsePromise = client.public.api.v1.heatmap.schedules.listSchedules();
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
+  test.skip('listSchedules: request options and params are passed correctly', async () => {
+    // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
+    await expect(
+      client.public.api.v1.heatmap.schedules.listSchedules(
+        {
+          'filter[company_id]': 3,
+          'filter[created_at][end_date]': '2026-04-30',
+          'filter[created_at][start_date]': '2026-01-01',
+          'filter[google_place_id]': 'ChIJFzfDtmDzAogRn0zn9LJaP_A',
+          'filter[keyword]': 'roofing',
+          'filter[location_id]': 20,
+          'filter[name]': 'Weekly Roofing',
+          'filter[place_id]': 12,
+          'filter[repeat_every]': 2,
+          'filter[repeat_on]': 1,
+          'filter[repeat_type]': 'week',
+          'filter[status]': 'active',
+          page: 1,
+          per_page: 25,
+          search: 'Green City',
+          sort: '-created_at',
+        },
+        { path: '/_stainless_unknown_path' },
+      ),
+    ).rejects.toThrow(ThriveMcp.NotFoundError);
+  });
+
+  // Mock server tests are disabled
   test.skip('createSchedule: only required params', async () => {
     const responsePromise = client.public.api.v1.heatmap.schedules.createSchedule({
       heatmap_config: {
@@ -64,70 +104,6 @@ describe('resource schedules', () => {
   });
 
   // Mock server tests are disabled
-  test.skip('listSchedules', async () => {
-    const responsePromise = client.public.api.v1.heatmap.schedules.listSchedules();
-    const rawResponse = await responsePromise.asResponse();
-    expect(rawResponse).toBeInstanceOf(Response);
-    const response = await responsePromise;
-    expect(response).not.toBeInstanceOf(Response);
-    const dataAndResponse = await responsePromise.withResponse();
-    expect(dataAndResponse.data).toBe(response);
-    expect(dataAndResponse.response).toBe(rawResponse);
-  });
-
-  // Mock server tests are disabled
-  test.skip('listSchedules: request options and params are passed correctly', async () => {
-    // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
-    await expect(
-      client.public.api.v1.heatmap.schedules.listSchedules(
-        {
-          'filter[company_id]': 3,
-          'filter[created_at][end_date]': '2026-04-30',
-          'filter[created_at][start_date]': '2026-01-01',
-          'filter[google_place_id]': 'ChIJFzfDtmDzAogRn0zn9LJaP_A',
-          'filter[keyword]': 'roofing',
-          'filter[location_id]': 20,
-          'filter[name]': 'Weekly Roofing',
-          'filter[place_id]': 12,
-          'filter[repeat_every]': 2,
-          'filter[repeat_on]': 1,
-          'filter[repeat_type]': 'week',
-          'filter[status]': 'active',
-          page: 1,
-          per_page: 25,
-          search: 'Green City',
-          sort: '-created_at',
-        },
-        { path: '/_stainless_unknown_path' },
-      ),
-    ).rejects.toThrow(ThriveMcp.NotFoundError);
-  });
-
-  // Mock server tests are disabled
-  test.skip('pauseSchedule', async () => {
-    const responsePromise = client.public.api.v1.heatmap.schedules.pauseSchedule(10);
-    const rawResponse = await responsePromise.asResponse();
-    expect(rawResponse).toBeInstanceOf(Response);
-    const response = await responsePromise;
-    expect(response).not.toBeInstanceOf(Response);
-    const dataAndResponse = await responsePromise.withResponse();
-    expect(dataAndResponse.data).toBe(response);
-    expect(dataAndResponse.response).toBe(rawResponse);
-  });
-
-  // Mock server tests are disabled
-  test.skip('resumeSchedule', async () => {
-    const responsePromise = client.public.api.v1.heatmap.schedules.resumeSchedule(10);
-    const rawResponse = await responsePromise.asResponse();
-    expect(rawResponse).toBeInstanceOf(Response);
-    const response = await responsePromise;
-    expect(response).not.toBeInstanceOf(Response);
-    const dataAndResponse = await responsePromise.withResponse();
-    expect(dataAndResponse.data).toBe(response);
-    expect(dataAndResponse.response).toBe(rawResponse);
-  });
-
-  // Mock server tests are disabled
   test.skip('retrieveSchedule', async () => {
     const responsePromise = client.public.api.v1.heatmap.schedules.retrieveSchedule(10);
     const rawResponse = await responsePromise.asResponse();
@@ -165,5 +141,29 @@ describe('resource schedules', () => {
       },
       schedule_config: { repeat_type: 'month', repeat_on: 15 },
     });
+  });
+
+  // Mock server tests are disabled
+  test.skip('pauseSchedule', async () => {
+    const responsePromise = client.public.api.v1.heatmap.schedules.pauseSchedule(10);
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
+  test.skip('resumeSchedule', async () => {
+    const responsePromise = client.public.api.v1.heatmap.schedules.resumeSchedule(10);
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
   });
 });
