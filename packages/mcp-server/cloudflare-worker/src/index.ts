@@ -37,6 +37,20 @@ const serverConfig: ServerConfig = {
       placeholder: 'My Bearer Token',
       type: 'password',
     },
+    {
+      key: 'environment',
+      label: 'Environment',
+      description: 'The environment to use for the client',
+      required: false,
+      default: 'Leadsnap',
+      placeholder: 'Leadsnap',
+      type: 'select',
+      options: [
+        { label: 'Leadsnap', value: 'Leadsnap' },
+        { label: 'Thrive', value: 'Thrive' },
+        { label: 'Staging', value: 'Staging' },
+      ],
+    },
   ],
 };
 
