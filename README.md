@@ -33,6 +33,7 @@ import ThriveMcp from 'leadsnap-mcp';
 
 const client = new ThriveMcp({
   bearerToken: process.env['THRIVE_MCP_BEARER_TOKEN'], // This is the default and can be omitted
+  environment: 'Thrive', // or 'Leadsnap' | 'Staging'; defaults to 'Leadsnap'
 });
 
 const response = await client.public.api.v1.heatmap.generateGridPoints({
@@ -55,6 +56,7 @@ import ThriveMcp from 'leadsnap-mcp';
 
 const client = new ThriveMcp({
   bearerToken: process.env['THRIVE_MCP_BEARER_TOKEN'], // This is the default and can be omitted
+  environment: 'Thrive', // or 'Leadsnap' | 'Staging'; defaults to 'Leadsnap'
 });
 
 const params: ThriveMcp.Public.API.V1.HeatmapGenerateGridPointsParams = {
