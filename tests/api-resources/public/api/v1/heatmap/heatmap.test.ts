@@ -9,45 +9,6 @@ const client = new ThriveMcp({
 
 describe('resource heatmap', () => {
   // Mock server tests are disabled
-  test.skip('createHeatmap: only required params', async () => {
-    const responsePromise = client.public.api.v1.heatmap.createHeatmap({
-      distanceType: 'm',
-      grid_radius: 3495,
-      grid_size: 3,
-      keyword: ['roofing'],
-      lat: 44.670381143996,
-      lng: -88.122418774951,
-      place_id: 'ChIJFzfDtmDzAogRn0zn9LJaP_A',
-      search_type: ['google_maps'],
-    });
-    const rawResponse = await responsePromise.asResponse();
-    expect(rawResponse).toBeInstanceOf(Response);
-    const response = await responsePromise;
-    expect(response).not.toBeInstanceOf(Response);
-    const dataAndResponse = await responsePromise.withResponse();
-    expect(dataAndResponse.data).toBe(response);
-    expect(dataAndResponse.response).toBe(rawResponse);
-  });
-
-  // Mock server tests are disabled
-  test.skip('createHeatmap: required and optional params', async () => {
-    const response = await client.public.api.v1.heatmap.createHeatmap({
-      distanceType: 'm',
-      grid_radius: 3495,
-      grid_size: 3,
-      keyword: ['roofing'],
-      lat: 44.670381143996,
-      lng: -88.122418774951,
-      place_id: 'ChIJFzfDtmDzAogRn0zn9LJaP_A',
-      search_type: ['google_maps'],
-      points: [
-        { lat: 44.626765686401, lng: -88.078293153604 },
-        { lat: 44.626765686401, lng: -88.100354964951 },
-      ],
-    });
-  });
-
-  // Mock server tests are disabled
   test.skip('generateGridPoints: only required params', async () => {
     const responsePromise = client.public.api.v1.heatmap.generateGridPoints({
       grid_radius: 3495,
@@ -73,6 +34,23 @@ describe('resource heatmap', () => {
       lng: -88.122418774951,
       polygon: {},
     });
+  });
+
+  // Mock server tests are disabled
+  test.skip('retrieveHeatmapPoint: only required params', async () => {
+    const responsePromise = client.public.api.v1.heatmap.retrieveHeatmapPoint(1, { heatmap_id: 1 });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
+  test.skip('retrieveHeatmapPoint: required and optional params', async () => {
+    const response = await client.public.api.v1.heatmap.retrieveHeatmapPoint(1, { heatmap_id: 1 });
   });
 
   // Mock server tests are disabled
@@ -112,6 +90,45 @@ describe('resource heatmap', () => {
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(ThriveMcp.NotFoundError);
+  });
+
+  // Mock server tests are disabled
+  test.skip('createHeatmap: only required params', async () => {
+    const responsePromise = client.public.api.v1.heatmap.createHeatmap({
+      distanceType: 'm',
+      grid_radius: 3495,
+      grid_size: 3,
+      keyword: ['roofing'],
+      lat: 44.670381143996,
+      lng: -88.122418774951,
+      place_id: 'ChIJFzfDtmDzAogRn0zn9LJaP_A',
+      search_type: ['google_maps'],
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
+  test.skip('createHeatmap: required and optional params', async () => {
+    const response = await client.public.api.v1.heatmap.createHeatmap({
+      distanceType: 'm',
+      grid_radius: 3495,
+      grid_size: 3,
+      keyword: ['roofing'],
+      lat: 44.670381143996,
+      lng: -88.122418774951,
+      place_id: 'ChIJFzfDtmDzAogRn0zn9LJaP_A',
+      search_type: ['google_maps'],
+      points: [
+        { lat: 44.626765686401, lng: -88.078293153604 },
+        { lat: 44.626765686401, lng: -88.100354964951 },
+      ],
+    });
   });
 
   // Mock server tests are disabled
@@ -171,22 +188,5 @@ describe('resource heatmap', () => {
     const dataAndResponse = await responsePromise.withResponse();
     expect(dataAndResponse.data).toBe(response);
     expect(dataAndResponse.response).toBe(rawResponse);
-  });
-
-  // Mock server tests are disabled
-  test.skip('retrieveHeatmapPoint: only required params', async () => {
-    const responsePromise = client.public.api.v1.heatmap.retrieveHeatmapPoint(1, { heatmap_id: 1 });
-    const rawResponse = await responsePromise.asResponse();
-    expect(rawResponse).toBeInstanceOf(Response);
-    const response = await responsePromise;
-    expect(response).not.toBeInstanceOf(Response);
-    const dataAndResponse = await responsePromise.withResponse();
-    expect(dataAndResponse.data).toBe(response);
-    expect(dataAndResponse.response).toBe(rawResponse);
-  });
-
-  // Mock server tests are disabled
-  test.skip('retrieveHeatmapPoint: required and optional params', async () => {
-    const response = await client.public.api.v1.heatmap.retrieveHeatmapPoint(1, { heatmap_id: 1 });
   });
 });

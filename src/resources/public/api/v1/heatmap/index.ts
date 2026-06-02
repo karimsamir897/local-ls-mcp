@@ -9,11 +9,11 @@ export {
   type HeatmapRetrieveHeatmapResponse,
   type HeatmapRetrieveHeatmapCompetitorsResponse,
   type HeatmapRetrieveHeatmapPointResponse,
-  type HeatmapCreateHeatmapParams,
   type HeatmapGenerateGridPointsParams,
-  type HeatmapListHeatmapsParams,
-  type HeatmapListLocationsParams,
   type HeatmapRetrieveHeatmapPointParams,
+  type HeatmapListHeatmapsParams,
+  type HeatmapCreateHeatmapParams,
+  type HeatmapListLocationsParams,
 } from './heatmap';
 export {
   Schedules,
@@ -23,7 +23,7 @@ export {
   type ScheduleResumeScheduleResponse,
   type ScheduleRetrieveScheduleResponse,
   type ScheduleUpdateScheduleResponse,
-  type ScheduleCreateScheduleParams,
   type ScheduleListSchedulesParams,
+  type ScheduleCreateScheduleParams,
   type ScheduleUpdateScheduleParams,
 } from './schedules';

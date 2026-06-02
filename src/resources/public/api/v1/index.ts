@@ -9,10 +9,10 @@ export {
   type HeatmapRetrieveHeatmapResponse,
   type HeatmapRetrieveHeatmapCompetitorsResponse,
   type HeatmapRetrieveHeatmapPointResponse,
-  type HeatmapCreateHeatmapParams,
   type HeatmapGenerateGridPointsParams,
-  type HeatmapListHeatmapsParams,
-  type HeatmapListLocationsParams,
   type HeatmapRetrieveHeatmapPointParams,
+  type HeatmapListHeatmapsParams,
+  type HeatmapCreateHeatmapParams,
+  type HeatmapListLocationsParams,
 } from './heatmap/index';
 export { V1 } from './v1';
