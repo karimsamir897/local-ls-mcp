@@ -4,10 +4,22 @@
  */
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "leadsnap-mcp-api-mcp-server",
+  "name": "thrive-mcp-api-mcp-server-worker",
   "main": "src/index.ts",
   "compatibility_date": "2025-03-10",
-  "compatibility_flags": ["nodejs_compat"],
+  // `nodejs_compat_populate_process_env` makes Cloudflare populate `process.env` from `vars`/secrets
+  // (default only for compat dates >= 2025-04-01). The MCP server reads CODE_MODE_ENDPOINT_URL via
+  // readEnv() -> process.env, so without this flag the var below is invisible to it.
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
+  "vars": {
+    // Self-hosted Deno code-execution sandbox (packages/code-tool-sandbox), deployed to Deno Deploy.
+    // Routes the `execute` code tool here instead of Stainless's sandbox, which blocks egress to
+    // app.crmthrive.com. REPLACE with your real Deno Deploy URL after `deployctl deploy`.
+    // Do NOT add THRIVE_MCP_BASE_URL or THRIVE_MCP_ENVIRONMENT here — a precedence quirk in the
+    // package would then forward an undefined base URL and fall back to Leadsnap. The Thrive base URL
+    // must keep coming from the environment selection in the OAuth consent form.
+    "CODE_MODE_ENDPOINT_URL": "https://ls-code-sandbox-1.leadsnap.deno.net"
+  },
   "migrations": [
     {
       "new_sqlite_classes": ["MyMCP"],
@@ -25,7 +37,7 @@
   "kv_namespaces": [
     {
       "binding": "OAUTH_KV",
-      "id": "ae6fe7d7993146a9b8d54d87f73b0bdf"
+      "id": "02ecea5bce6641e796fa354406926195"
     }
   ],
   "observability": {
