@@ -64,7 +64,7 @@ const INSTRUCTIONS_FETCH_TIMEOUT_MS = 5000;
 
 function fallbackMcpServer(): McpServer {
   return new McpServer(
-    { name: 'leadsnap_mcp_api', version: '0.7.0' },
+    { name: 'leadsnap_mcp_api', version: '0.8.0' },
     { capabilities: { tools: {}, logging: {} } },
   );
 }
