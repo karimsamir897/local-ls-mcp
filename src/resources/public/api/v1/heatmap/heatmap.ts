@@ -22,32 +22,6 @@ export class Heatmap extends APIResource {
   schedules: SchedulesAPI.Schedules = new SchedulesAPI.Schedules(this._client);
 
   /**
-   * Creates one or more heatmaps. Each combination of keyword × search_type
-   * generates a separate heatmap.
-   *
-   * @example
-   * ```ts
-   * const response =
-   *   await client.public.api.v1.heatmap.createHeatmap({
-   *     distanceType: 'm',
-   *     grid_radius: 3495,
-   *     grid_size: 3,
-   *     keyword: ['roofing'],
-   *     lat: 44.670381143996,
-   *     lng: -88.122418774951,
-   *     place_id: 'ChIJFzfDtmDzAogRn0zn9LJaP_A',
-   *     search_type: ['google_maps'],
-   *   });
-   * ```
-   */
-  createHeatmap(
-    body: HeatmapCreateHeatmapParams,
-    options?: RequestOptions,
-  ): APIPromise<HeatmapCreateHeatmapResponse> {
-    return this._client.post('/public/api/v1/heatmaps', { body, ...options });
-  }
-
-  /**
    * Returns the computed grid point coordinates for a given configuration without
    * creating a heatmap. Use this to preview a grid layout or to obtain the `points`
    * array that can be passed to the Create Heatmap or Create Schedule endpoints.
@@ -72,6 +46,28 @@ export class Heatmap extends APIResource {
     options?: RequestOptions,
   ): APIPromise<HeatmapGenerateGridPointsResponse> {
     return this._client.post('/public/api/v1/heatmap/grid-points', { body, ...options });
+  }
+
+  /**
+   * Returns details for a single grid point within a heatmap, including its
+   * coordinates, rank, and surrounding place rankings.
+   *
+   * @example
+   * ```ts
+   * const response =
+   *   await client.public.api.v1.heatmap.retrieveHeatmapPoint(
+   *     1,
+   *     { heatmap_id: 1 },
+   *   );
+   * ```
+   */
+  retrieveHeatmapPoint(
+    pointID: number,
+    params: HeatmapRetrieveHeatmapPointParams,
+    options?: RequestOptions,
+  ): APIPromise<HeatmapRetrieveHeatmapPointResponse> {
+    const { heatmap_id } = params;
+    return this._client.get(path`/public/api/v1/heatmaps/${heatmap_id}/points/${pointID}`, options);
   }
 
   /**
@@ -110,6 +106,32 @@ export class Heatmap extends APIResource {
     options?: RequestOptions,
   ): APIPromise<HeatmapListHeatmapsResponse> {
     return this._client.get('/public/api/v1/heatmaps', { query, ...options });
+  }
+
+  /**
+   * Creates one or more heatmaps. Each combination of keyword × search_type
+   * generates a separate heatmap.
+   *
+   * @example
+   * ```ts
+   * const response =
+   *   await client.public.api.v1.heatmap.createHeatmap({
+   *     distanceType: 'm',
+   *     grid_radius: 3495,
+   *     grid_size: 3,
+   *     keyword: ['roofing'],
+   *     lat: 44.670381143996,
+   *     lng: -88.122418774951,
+   *     place_id: 'ChIJFzfDtmDzAogRn0zn9LJaP_A',
+   *     search_type: ['google_maps'],
+   *   });
+   * ```
+   */
+  createHeatmap(
+    body: HeatmapCreateHeatmapParams,
+    options?: RequestOptions,
+  ): APIPromise<HeatmapCreateHeatmapResponse> {
+    return this._client.post('/public/api/v1/heatmaps', { body, ...options });
   }
 
   /**
@@ -168,28 +190,6 @@ export class Heatmap extends APIResource {
     options?: RequestOptions,
   ): APIPromise<HeatmapRetrieveHeatmapCompetitorsResponse> {
     return this._client.get(path`/public/api/v1/heatmaps/${heatmap}/competitors`, options);
-  }
-
-  /**
-   * Returns details for a single grid point within a heatmap, including its
-   * coordinates, rank, and surrounding place rankings.
-   *
-   * @example
-   * ```ts
-   * const response =
-   *   await client.public.api.v1.heatmap.retrieveHeatmapPoint(
-   *     1,
-   *     { heatmap_id: 1 },
-   *   );
-   * ```
-   */
-  retrieveHeatmapPoint(
-    pointID: number,
-    params: HeatmapRetrieveHeatmapPointParams,
-    options?: RequestOptions,
-  ): APIPromise<HeatmapRetrieveHeatmapPointResponse> {
-    const { heatmap_id } = params;
-    return this._client.get(path`/public/api/v1/heatmaps/${heatmap_id}/points/${pointID}`, options);
   }
 }
 
@@ -882,74 +882,6 @@ export namespace HeatmapRetrieveHeatmapPointResponse {
   }
 }
 
-export interface HeatmapCreateHeatmapParams {
-  /**
-   * Unit for the radius. Accepted: `km`, `mi`, `m`.
-   */
-  distanceType: string;
-
-  /**
-   * Radius between grid points in the chosen unit. Used to auto-generate points when
-   * `points` is not provided.
-   */
-  grid_radius: number;
-
-  /**
-   * Number of grid points per side (e.g. 3 = 3×3). Maximum: `13` (13×13 = 169
-   * points). Used to auto-generate points when `points` is not provided.
-   */
-  grid_size: number | null;
-
-  /**
-   * Keywords to track.
-   */
-  keyword: Array<string>;
-
-  /**
-   * Latitude of the grid center.
-   */
-  lat: number;
-
-  /**
-   * Longitude of the grid center.
-   */
-  lng: number;
-
-  /**
-   * Google Place ID of the business. you can get the place_id by calling
-   * heatmaps/locations endpoint in case you don't have it.
-   */
-  place_id: string;
-
-  /**
-   * Search type(s) to run per keyword. Accepted: `google_maps`, `local_pack`.
-   */
-  search_type: Array<string>;
-
-  /**
-   * optional Pre-computed grid point coordinates (max 169). If provided (must not be
-   * empty), `grid_radius` and `grid_size` are ignored. If omitted, points are
-   * auto-generated from `grid_size` and `grid_radius`. Use the
-   * [Generate grid points](#tag/Heatmap-Points/POST/public/api/v1/heatmap/grid-points)
-   * endpoint to compute coordinates from a grid config and pass them here.
-   */
-  points?: Array<HeatmapCreateHeatmapParams.Point | null>;
-}
-
-export namespace HeatmapCreateHeatmapParams {
-  export interface Point {
-    /**
-     * Latitude of the point.
-     */
-    lat: number;
-
-    /**
-     * Longitude of the point.
-     */
-    lng: number;
-  }
-}
-
 export interface HeatmapGenerateGridPointsParams {
   /**
    * Spacing between grid points, **in meters** (e.g. `1000` = 1 km, `1609` ≈ 1
@@ -978,6 +910,13 @@ export interface HeatmapGenerateGridPointsParams {
    * excluded.
    */
   polygon?: { [key: string]: unknown } | null;
+}
+
+export interface HeatmapRetrieveHeatmapPointParams {
+  /**
+   * The ID of the heatmap.
+   */
+  heatmap_id: number;
 }
 
 export interface HeatmapListHeatmapsParams {
@@ -1064,6 +1003,74 @@ export interface HeatmapListHeatmapsParams {
   sort?: string;
 }
 
+export interface HeatmapCreateHeatmapParams {
+  /**
+   * Unit for the radius. Accepted: `km`, `mi`, `m`.
+   */
+  distanceType: string;
+
+  /**
+   * Radius between grid points in the chosen unit. Used to auto-generate points when
+   * `points` is not provided.
+   */
+  grid_radius: number;
+
+  /**
+   * Number of grid points per side (e.g. 3 = 3×3). Maximum: `13` (13×13 = 169
+   * points). Used to auto-generate points when `points` is not provided.
+   */
+  grid_size: number | null;
+
+  /**
+   * Keywords to track.
+   */
+  keyword: Array<string>;
+
+  /**
+   * Latitude of the grid center.
+   */
+  lat: number;
+
+  /**
+   * Longitude of the grid center.
+   */
+  lng: number;
+
+  /**
+   * Google Place ID of the business. you can get the place_id by calling
+   * heatmaps/locations endpoint in case you don't have it.
+   */
+  place_id: string;
+
+  /**
+   * Search type(s) to run per keyword. Accepted: `google_maps`, `local_pack`.
+   */
+  search_type: Array<string>;
+
+  /**
+   * optional Pre-computed grid point coordinates (max 169). If provided (must not be
+   * empty), `grid_radius` and `grid_size` are ignored. If omitted, points are
+   * auto-generated from `grid_size` and `grid_radius`. Use the
+   * [Generate grid points](#tag/Heatmap-Points/POST/public/api/v1/heatmap/grid-points)
+   * endpoint to compute coordinates from a grid config and pass them here.
+   */
+  points?: Array<HeatmapCreateHeatmapParams.Point | null>;
+}
+
+export namespace HeatmapCreateHeatmapParams {
+  export interface Point {
+    /**
+     * Latitude of the point.
+     */
+    lat: number;
+
+    /**
+     * Longitude of the point.
+     */
+    lng: number;
+  }
+}
+
 export interface HeatmapListLocationsParams {
   /**
    * Filter by address (partial match).
@@ -1125,13 +1132,6 @@ export interface HeatmapListLocationsParams {
   sort?: string;
 }
 
-export interface HeatmapRetrieveHeatmapPointParams {
-  /**
-   * The ID of the heatmap.
-   */
-  heatmap_id: number;
-}
-
 Heatmap.Schedules = Schedules;
 
 export declare namespace Heatmap {
@@ -1143,11 +1143,11 @@ export declare namespace Heatmap {
     type HeatmapRetrieveHeatmapResponse as HeatmapRetrieveHeatmapResponse,
     type HeatmapRetrieveHeatmapCompetitorsResponse as HeatmapRetrieveHeatmapCompetitorsResponse,
     type HeatmapRetrieveHeatmapPointResponse as HeatmapRetrieveHeatmapPointResponse,
-    type HeatmapCreateHeatmapParams as HeatmapCreateHeatmapParams,
     type HeatmapGenerateGridPointsParams as HeatmapGenerateGridPointsParams,
-    type HeatmapListHeatmapsParams as HeatmapListHeatmapsParams,
-    type HeatmapListLocationsParams as HeatmapListLocationsParams,
     type HeatmapRetrieveHeatmapPointParams as HeatmapRetrieveHeatmapPointParams,
+    type HeatmapListHeatmapsParams as HeatmapListHeatmapsParams,
+    type HeatmapCreateHeatmapParams as HeatmapCreateHeatmapParams,
+    type HeatmapListLocationsParams as HeatmapListLocationsParams,
   };
 
   export {
@@ -1158,8 +1158,8 @@ export declare namespace Heatmap {
     type ScheduleResumeScheduleResponse as ScheduleResumeScheduleResponse,
     type ScheduleRetrieveScheduleResponse as ScheduleRetrieveScheduleResponse,
     type ScheduleUpdateScheduleResponse as ScheduleUpdateScheduleResponse,
-    type ScheduleCreateScheduleParams as ScheduleCreateScheduleParams,
     type ScheduleListSchedulesParams as ScheduleListSchedulesParams,
+    type ScheduleCreateScheduleParams as ScheduleCreateScheduleParams,
     type ScheduleUpdateScheduleParams as ScheduleUpdateScheduleParams,
   };
 }
